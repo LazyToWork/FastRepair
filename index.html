@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octet Atelier | Computer repair, deep cleaning and tune-ups</title>
+<meta name="description" content="Computer repair bench: diagnostics, deep cleaning, optimization, virus and data-breach rescue. Book on WhatsApp, join as a member.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E2623'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23F4C430' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E2623; --fg:#E9EFE6; --mut:#9DB5AC; --line:rgba(233,239,230,.2);
+  --acc:#F4C430; --on-acc:#14201E; --ink:#14201E; --paper:#EDE9DA;
+  --display:"Familjen Grotesk","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+.paper{--bg:#EDE9DA; --fg:#14201E; --mut:#4B5E58; --line:rgba(20,32,30,.28); --acc:#0E2623; --on-acc:#F4C430}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#0E2623;color:var(--fg);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.7rem,7.2vw,6rem);font-weight:700}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.paper :focus-visible{outline-color:#0E2623}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--on-acc);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+section{background:var(--bg);color:var(--fg);padding:clamp(4rem,9vw,7.5rem) 0}
+.btn{display:inline-block;font:700 1rem var(--display);background:var(--acc);color:var(--on-acc);border:2px solid var(--acc);padding:.8rem 1.3rem;border-radius:3px;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+header{position:sticky;top:0;z-index:20;background:#0E2623;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:64px}
+.logo{font:700 1.25rem var(--display);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.6rem}
+.logo i{width:18px;height:18px;border:3px solid var(--acc);display:inline-block}
+nav{display:flex;gap:1.4rem}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--fg)}
+@media(max-width:760px){nav{display:none}}
+
+.hero{padding-top:clamp(3rem,7vw,6rem);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .85fr;gap:3rem;align-items:center}
+.hero h1 span{display:block}
+.hero p.lead{font-size:1.25rem;color:var(--mut);margin:1.6rem 0 2rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+#hello{color:var(--acc);min-height:1.6em;margin:1.2rem 0 0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+.ticket{position:relative;background:var(--paper);color:var(--ink);padding:1.6rem 1.6rem 1.4rem;transform:rotate(1.6deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);font-size:.98rem}
+.ticket::before,.ticket::after{content:"";position:absolute;top:4.4rem;width:26px;height:26px;border-radius:50%;background:#0E2623}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket header{all:unset;display:flex;justify-content:space-between;align-items:baseline;font:700 1.15rem var(--display);padding-bottom:1.5rem;border-bottom:2px dashed rgba(20,32,30,.4)}
+.ticket dl{margin:1.2rem 0 0;display:grid;grid-template-columns:7.5rem 1fr;gap:.55rem 1rem}
+.ticket dt{color:#4B5E58}
+.ticket dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ticket .total{margin-top:1.1rem;padding-top:1rem;border-top:2px dashed rgba(20,32,30,.4);display:flex;justify-content:space-between;font:700 1.6rem var(--display)}
+.ticket small{display:block;color:#4B5E58;margin-top:.5rem}
+.drop{animation:drop .9s cubic-bezier(.2,.8,.2,1) .25s both}
+.in{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.in:nth-child(2){animation-delay:.1s}.in:nth-child(3){animation-delay:.2s}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-5deg)}}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+.head p{color:var(--mut);margin:0}
+@media(max-width:800px){.head{grid-template-columns:1fr}}
+
+.board{border-top:2px solid var(--fg)}
+.row{display:grid;grid-template-columns:minmax(10rem,.9fr) 2fr 5.5rem 7rem 8.5rem;gap:1rem 1.5rem;align-items:center;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.row.on{background:linear-gradient(90deg,rgba(244,196,48,.14),transparent)}
+.row p{margin:0;color:var(--mut);font-size:.98rem}
+.price{font:700 1.5rem var(--display);text-align:right}
+.price s{display:block;font:400 .9rem var(--body);color:var(--mut)}
+@media(max-width:860px){.row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;order:3}.row .time{display:none}.row .btn{grid-column:1/-1;order:4}}
+
+.check{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:start}
+fieldset{border:0;border-top:2px solid var(--fg);padding:1rem 0 1.4rem;margin:0 0 1rem}
+legend{font:700 1.3rem var(--display);padding-right:1rem}
+fieldset .hint{color:var(--mut);margin:0 0 .6rem;font-size:.95rem}
+.opt{display:flex;gap:.8rem;padding:.55rem 0;cursor:pointer;align-items:flex-start}
+.opt input{width:1.3rem;height:1.3rem;margin-top:.2rem;accent-color:var(--acc);flex:none}
+.result{position:sticky;top:88px;background:var(--acc);color:var(--on-acc);padding:1.6rem}
+.result h3{margin-bottom:1rem}
+.meter{margin:0 0 1.1rem}
+.meter b{display:flex;justify-content:space-between;font-family:var(--display)}
+.bar{height:12px;background:rgba(244,196,48,.28);margin-top:.3rem}
+.bar i{display:block;height:100%;width:0;background:var(--on-acc);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.result p{max-width:none}
+.result ul{padding-left:1.2rem;margin:0 0 1rem}
+.result .btn{background:var(--on-acc);color:var(--acc);border-color:var(--on-acc)}
+.fine{font-size:.88rem;opacity:.85}
+@media(max-width:900px){.check{grid-template-columns:1fr}.result{position:static}}
+
+.work{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem}
+.work h2{margin-bottom:1.2rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:1.5rem 0 0;border-left:2px solid var(--acc)}
+.steps li{counter-increment:s;padding:0 0 1.1rem 1.6rem;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:-.95rem;top:0;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--acc);color:var(--on-acc);font:700 .85rem/1.5rem var(--display);text-align:center}
+.ticks{list-style:none;padding:0;margin:1.5rem 0 0}
+.ticks li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.ticks strong{display:block;font-family:var(--display)}
+.ticks span{color:var(--mut);font-size:.96rem}
+.work aside{background:rgba(255,255,255,.05);padding:2rem;align-self:start}
+@media(max-width:860px){.work{grid-template-columns:1fr;gap:3rem}}
+
+.toggle{display:inline-flex;border:2px solid var(--fg);margin-bottom:2.5rem}
+.toggle button{font:700 1rem var(--display);background:transparent;color:var(--fg);border:0;padding:.6rem 1.2rem;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.plans{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:0;align-items:stretch}
+.plan{padding:2rem;border:2px solid var(--fg);margin-left:-2px;display:flex;flex-direction:column}
+.plan:first-child{margin-left:0}
+.plan.mid{background:var(--acc);color:var(--on-acc);border-color:var(--acc);margin-top:-1.2rem;margin-bottom:-1.2rem;padding-block:3.2rem}
+.plan .cost{font:700 2.6rem var(--display);margin:.8rem 0 .2rem}
+.plan .cost small{font:400 1rem var(--body)}
+.plan ul{padding-left:1.1rem;margin:1rem 0 1.6rem;flex:1}
+.plan li{margin-bottom:.4rem}
+.plan.mid .btn{background:var(--on-acc);color:var(--acc);border-color:var(--on-acc)}
+.plan.mid .btn[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.plan .btn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.plan{margin:0 0 -2px}.plan.mid{margin:0 0 -2px;padding-block:2rem}}
+
+form.book{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem;max-width:880px}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.full{grid-column:1/-1}
+label,.lbl{font-weight:700}
+input[type=text],input[type=tel],select,textarea{font:inherit;color:var(--fg);background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:3px;padding:.75rem .85rem;width:100%}
+select option{color:#14201E}
+textarea{min-height:110px;resize:vertical}
+.rem{display:flex;gap:.7rem;align-items:center}
+.rem input{width:1.3rem;height:1.3rem;accent-color:var(--acc)}
+.linkbtn{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+#msg{min-height:1.5em;color:var(--acc);margin:0}
+@media(max-width:700px){form.book{grid-template-columns:1fr}}
+
+footer{background:#0A1C1A;color:var(--mut);padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Octet Atelier</a>
+    <nav aria-label="Main">
+      <a href="#packs">Packs</a><a href="#check">Device check</a><a href="#work">Cleaning &amp; tuning</a><a href="#membership">Membership</a>
+    </nav>
+    <a class="btn" href="#book">Book a slot</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="in">Slow, hot,</span><span class="in">or hacked?</span><span class="in">Put it on the bench.</span></h1>
+      <p class="lead">Computer repair, deep cleaning and tune-ups, with a written report and a price you agree to before we touch a screw.</p>
+      <div class="cta">
+        <a class="btn" href="#check">Check your device</a>
+        <a class="btn ghost" href="#packs">See the packs</a>
+      </div>
+      <p id="hello" aria-live="polite"></p>
+    </div>
+    <article class="ticket drop" aria-label="Your repair ticket">
+      <header><span>Repair ticket</span><span id="t-id">T-0000</span></header>
+      <dl>
+        <dt>Customer</dt><dd id="t-name">Not filled in yet</dd>
+        <dt>Device</dt><dd id="t-device">Not chosen</dd>
+        <dt>Pack</dt><dd id="t-pack">Pick one below</dd>
+        <dt>Membership</dt><dd id="t-plan">None</dd>
+        <dt>Warning signs</dt><dd id="t-risk">Check not done</dd>
+      </dl>
+      <div class="total"><span>Estimate</span><span id="t-total">0 TND</span></div>
+      <small>It fills in as you use the page, then goes to us on WhatsApp.</small>
+    </article>
+  </div>
+</section>
+
+<section id="packs" class="paper">
+  <div class="wrap">
+    <div class="head">
+      <h2>Price board</h2>
+      <p>Fixed prices for the common jobs, in Tunisian dinars. Hardware repairs (screens, batteries, keyboards) are quoted after the diagnostic, and the diagnostic fee comes off the bill.</p>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="head">
+      <h2>Two-minute device check</h2>
+      <p>Tick whatever you have noticed in the last few weeks. You get a read on virus and data-breach risk and what to do tonight, before you even book.</p>
+    </div>
+    <div class="check">
+      <form id="checkform" aria-describedby="checkhelp">
+        <p id="checkhelp" class="sr" style="position:absolute;left:-999px">Results update as you tick boxes.</p>
+        <fieldset id="fs-virus"><legend>The machine itself</legend><p class="hint">Signs of malware or a failing system.</p></fieldset>
+        <fieldset id="fs-breach"><legend>Your accounts and data</legend><p class="hint">Signs someone else has your passwords or files.</p></fieldset>
+      </form>
+      <aside class="result" id="result" aria-live="polite">
+        <h3>Tick what applies</h3>
+        <p>Nothing selected yet.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="paper">
+  <div class="wrap work">
+    <div>
+      <h2>Deep cleaning</h2>
+      <p>Dust and dried thermal paste are why laptops throttle, get loud and burn your knees. We open it up, clean it, and measure the result.</p>
+      <ol class="steps">
+        <li><strong>Intake and health report.</strong> Photos of the machine, battery and disk health, idle and load temperatures.</li>
+        <li><strong>Backup check.</strong> We confirm your files are safe before opening anything.</li>
+        <li><strong>Teardown and dust-out.</strong> Fans, vents and heatsinks cleaned with brush and compressed air.</li>
+        <li><strong>New thermal paste.</strong> Old compound removed, fresh paste applied on CPU and GPU.</li>
+        <li><strong>Reassembly and stress test.</strong> Temperatures logged again so you see the before and after.</li>
+      </ol>
+    </div>
+    <aside>
+      <h2 style="font-size:2rem">Optimization</h2>
+      <p>The software side. Measured, not guessed.</p>
+      <ul class="ticks">
+        <li><strong>Startup and background load</strong><span>Only what you need launches at boot. Boot time is timed before and after.</span></li>
+        <li><strong>Bloatware and leftovers</strong><span>Trial software, duplicate toolbars and orphaned drivers removed.</span></li>
+        <li><strong>Updates and drivers</strong><span>System, security patches, graphics and chipset drivers brought current.</span></li>
+        <li><strong>Disk and memory</strong><span>Free space recovered, SSD health read, RAM upgrade advice if it will actually help.</span></li>
+        <li><strong>Browser and privacy</strong><span>Extensions audited, hijacked search and homepage reset, saved-password hygiene.</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="membership">
+  <div class="wrap">
+    <div class="head">
+      <h2>Membership</h2>
+      <p>For people who would rather not think about their computer until it is a problem. Members get a discount on every pack, a shorter queue, and a yearly service included.</p>
+    </div>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" data-bill="month" aria-pressed="true">Monthly</button>
+      <button type="button" data-bill="year" aria-pressed="false">Yearly, 2 months free</button>
+    </div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section id="book" class="paper">
+  <div class="wrap">
+    <div class="head">
+      <h2>Book on WhatsApp</h2>
+      <p>This fills in a message with your ticket and opens WhatsApp to +216 99 460 913. We reply with a slot and a firm price. Nothing is sent until you press send in WhatsApp.</p>
+    </div>
+    <form class="book" id="bookform" novalidate>
+      <div class="f"><label for="name">Your name</label><input id="name" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="f"><label for="device">Device</label>
+        <select id="device"><option value="">Choose</option><option>Windows laptop</option><option>MacBook</option><option>Desktop PC</option><option>All-in-one</option><option>Gaming PC</option><option>Other</option></select></div>
+      <div class="f"><label for="pack">Pack</label><select id="pack"></select></div>
+      <div class="f"><label for="plan">Membership</label><select id="plan"></select></div>
+      <div class="f"><label for="how">How should we handle it?</label>
+        <select id="how"><option>I will drop it off</option><option>Please arrange pickup</option><option>Remote session (software issues only)</option></select></div>
+      <div class="f full"><label for="issue">What is happening?</label><textarea id="issue" placeholder="Fan screams after five minutes, battery drops to 20% in an hour, pop-ups in the browser..."></textarea></div>
+      <div class="f full">
+        <label class="rem"><input type="checkbox" id="remember"> Remember me on this browser</label>
+        <small style="color:var(--mut)">Saves your name, phone, device, pack and membership on this device only. Nothing leaves your browser.</small>
+      </div>
+      <div class="f full actions">
+        <button class="btn" type="submit">Send on WhatsApp</button>
+        <button class="linkbtn" type="button" id="forget">Forget my saved details</button>
+      </div>
+      <p class="f full" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Octet Atelier. WhatsApp +216 99 460 913</span>
+    <span>Prices in TND. Hardware parts quoted separately.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* ===== Edit these to change the business ===== */
+  const WA = "21699460913";
+  const PACKS = [
+    {id:"diag",   name:"Diagnostic",             price:10,  time:"30 min",  text:"Hardware and software inspection, disk health, temperatures and a written report. Credited toward any repair."},
+    {id:"tune",   name:"Clean and Tune",         price:35,  time:"Same day", text:"Startup and bloatware cleanup, updates, browser reset, power plan, free-space recovery. Boot time measured before and after."},
+    {id:"deep",   name:"Deep Clean",             price:60,  time:"1 day",   text:"Full teardown, dust-out, fans and heatsinks cleaned, fresh thermal paste, temperature test before and after."},
+    {id:"rescue", name:"Virus and Breach Rescue",price:80,  time:"1 to 2 days", text:"Malware removal, account lock-down, password and two-factor reset, mail-rule and browser audit, exposure check."},
+    {id:"full",   name:"Full Service",           price:120, time:"1 to 2 days", text:"Deep Clean, Clean and Tune and a virus sweep, plus a backup of your files to your own drive."}
+  ];
+  const PLANS = [
+    {id:"pocket",   name:"Pocket",    month:12, year:120, off:10, perks:["10% off every pack","One device","Remote help by WhatsApp"]},
+    {id:"household",name:"Household", month:29, year:290, off:20, perks:["20% off every pack","Up to four devices","Priority queue","One Clean and Tune per year included"]},
+    {id:"studio",   name:"Studio",    month:79, year:790, off:25, perks:["25% off every pack","Up to ten devices","Same-day priority","One Deep Clean per device per year included","Monthly security check"]}
+  ];
+  const SIGNS = [
+    {id:"v1",g:"virus",w:2,t:"Pop-ups or ads appear even when no browser is open"},
+    {id:"v2",g:"virus",w:2,t:"Browser homepage or search engine changed on its own"},
+    {id:"v3",g:"virus",w:2,t:"Programs installed that you do not remember adding"},
+    {id:"v4",g:"virus",w:3,t:"Antivirus turned itself off or will not update"},
+    {id:"v5",g:"virus",w:2,t:"Fan runs hard while the computer sits idle"},
+    {id:"v6",g:"virus",w:1,t:"Much slower than it was a few months ago"},
+    {id:"v7",g:"virus",w:3,t:"A message demands payment to unlock your files"},
+    {id:"b1",g:"breach",w:3,t:"Password-reset emails you did not ask for"},
+    {id:"b2",g:"breach",w:3,t:"Login alerts from places or devices you do not know"},
+    {id:"b3",g:"breach",w:2,t:"Friends receive strange messages or emails from you"},
+    {id:"b4",g:"breach",w:3,t:"Unknown card payments or bank alerts"},
+    {id:"b5",g:"breach",w:2,t:"Locked out of an account that was fine yesterday"},
+    {id:"b6",g:"breach",w:2,t:"Webcam light or microphone activates by itself"},
+    {id:"b7",g:"breach",w:1,t:"Same password reused on several sites"}
+  ];
+  /* ============================================= */
+
+  const $ = s => document.querySelector(s);
+  const KEY = "octet.me.v1";
+  const S = {pack:"", plan:"", bill:"month", checked:new Set(), risk:null, tid:"T-" + String(Math.floor(1000 + Math.random()*9000))};
+  const price = p => { const pl = PLANS.find(x => x.id === S.plan); return pl ? Math.round(p.price * (100 - pl.off) / 100) : p.price; };
+  const el = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const k in attrs) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } kids.forEach(c => e.append(c)); return e; };
+
+  /* storage */
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const store = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
+  const wipe = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+
+  /* packs board */
+  function renderBoard() {
+    const b = $("#board"); b.textContent = "";
+    PACKS.forEach(p => {
+      const on = S.pack === p.id, pr = price(p);
+      const btn = el("button", {type:"button", class:"btn" + (on ? "" : " ghost"), "aria-pressed":on, text:on ? "On your ticket" : "Add to ticket"});
+      btn.onclick = () => { S.pack = on ? "" : p.id; sync(); };
+      const priceEl = el("div", {class:"price"}, [el("span", {text:pr + " TND"})]);
+      if (pr !== p.price) priceEl.prepend(el("s", {text:p.price + " TND"}));
+      b.append(el("div", {class:"row" + (on ? " on" : "")}, [el("h3", {text:p.name}), el("p", {text:p.text}), el("div", {class:"time", text:p.time}), priceEl, btn]));
+    });
+  }
+
+  /* device check */
+  function buildSigns() {
+    SIGNS.forEach(s => {
+      const cb = el("input", {type:"checkbox", id:s.id});
+      cb.onchange = () => { cb.checked ? S.checked.add(s.id) : S.checked.delete(s.id); score(); sync(); };
+      $("#fs-" + s.g).append(el("label", {class:"opt", for:s.id}, [cb, el("span", {text:s.t})]));
+    });
+  }
+  const level = n => n >= 6 ? "High" : n >= 3 ? "Medium" : "Low";
+  function score() {
+    const sum = g => SIGNS.filter(s => s.g === g && S.checked.has(s.id)).reduce((a, s) => a + s.w, 0);
+    const max = g => SIGNS.filter(s => s.g === g).reduce((a, s) => a + s.w, 0);
+    const v = sum("virus"), b = sum("breach"), r = $("#result"); r.textContent = "";
+    if (!S.checked.size) { S.risk = null; r.append(el("h3", {text:"Tick what applies"}), el("p", {text:"Nothing selected yet."})); return; }
+    S.risk = {v:level(v), b:level(b)};
+    const meter = (label, n, g) => el("div", {class:"meter"}, [el("b", {}, [el("span", {text:label}), el("span", {text:level(n)})]), el("div", {class:"bar", role:"img", "aria-label":label + ": " + level(n)}, [el("i", {style:"width:" + Math.max(6, Math.round(n / max(g) * 100)) + "%"})])]);
+    r.append(el("h3", {text:"What this suggests"}), meter("Virus or system risk", v, "virus"), meter("Data-breach risk", b, "breach"));
+    const todo = [];
+    if (b >= 3) todo.push("From a different, clean device, change your email password first, then banking and social accounts, and turn on two-factor login.", "Do not sign in to those accounts on this computer until it is checked.");
+    if (b >= 6 || S.checked.has("b4")) todo.push("Call your bank about the unknown payments and ask them to block the card.");
+    if (S.checked.has("v7")) todo.push("Do not pay. Switch the computer off and bring it in as is. Files can often be recovered.");
+    if (v >= 3 && !S.checked.has("v7")) todo.push("Stop entering passwords on this machine and do not install cleaner apps. Many are the problem.");
+    if (!todo.length) todo.push("Nothing urgent. A Clean and Tune or Diagnostic will confirm it and fix the slowness.");
+    r.append(el("ul", {}, todo.map(t => el("li", {text:t}))));
+    const rec = (v >= 3 || b >= 3) ? "rescue" : S.checked.size > 0 && v > 0 ? "tune" : "diag";
+    const rp = PACKS.find(p => p.id === rec);
+    const btn = el("button", {type:"button", class:"btn", text:"Add " + rp.name + " to my ticket"});
+    btn.onclick = () => { S.pack = rec; sync(); document.getElementById("book").scrollIntoView(); };
+    r.append(btn, el("p", {class:"fine", style:"margin-top:1rem", text:"A checklist spots warning signs. It cannot confirm an infection, only a scan on the bench can."}));
+  }
+
+  /* membership */
+  function renderPlans() {
+    const box = $("#plans"); box.textContent = "";
+    PLANS.forEach((p, i) => {
+      const on = S.plan === p.id, yearly = S.bill === "year";
+      const btn = el("button", {type:"button", class:"btn", "aria-pressed":on, text:on ? "Selected" : "Choose " + p.name});
+      btn.onclick = () => { S.plan = on ? "" : p.id; sync(); };
+      box.append(el("div", {class:"plan" + (i === 1 ? " mid" : "")}, [
+        el("h3", {text:p.name}),
+        el("div", {class:"cost"}, [document.createTextNode((yearly ? p.year : p.month) + " TND"), el("small", {text:yearly ? " per year" : " per month"})]),
+        el("ul", {}, p.perks.map(t => el("li", {text:t}))), btn]));
+    });
+  }
+  document.querySelectorAll("[data-bill]").forEach(b => b.onclick = () => {
+    S.bill = b.dataset.bill;
+    document.querySelectorAll("[data-bill]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderPlans();
+  });
+
+  /* selects, ticket */
+  function fillSelects() {
+    $("#pack").append(el("option", {value:"", text:"Not sure yet, start with a Diagnostic"}), ...PACKS.map(p => el("option", {value:p.id, text:p.name + " (" + p.price + " TND)"})));
+    $("#plan").append(el("option", {value:"", text:"No membership"}), ...PLANS.map(p => el("option", {value:p.id, text:p.name + " (" + p.month + " TND per month)"})));
+    $("#pack").onchange = e => { S.pack = e.target.value; sync(); };
+    $("#plan").onchange = e => { S.plan = e.target.value; sync(); };
+  }
+  function ticket() {
+    const p = PACKS.find(x => x.id === S.pack), pl = PLANS.find(x => x.id === S.plan);
+    $("#t-id").textContent = S.tid;
+    $("#t-name").textContent = $("#name").value.trim() || "Not filled in yet";
+    $("#t-device").textContent = $("#device").value || "Not chosen";
+    $("#t-pack").textContent = p ? p.name : "Pick one below";
+    $("#t-plan").textContent = pl ? pl.name + " (" + pl.off + "% off)" : "None";
+    $("#t-risk").textContent = S.risk ? "Virus " + S.risk.v + ", breach " + S.risk.b : "Check not done";
+    $("#t-total").textContent = (p ? price(p) : PACKS[0].price) + " TND";
+  }
+  function sync() { $("#pack").value = S.pack; $("#plan").value = S.plan; renderBoard(); renderPlans(); ticket(); }
+
+  /* booking */
+  function message() {
+    const p = PACKS.find(x => x.id === S.pack) || PACKS[0], pl = PLANS.find(x => x.id === S.plan);
+    const L = ["Hello Octet Atelier, I would like to book.", "",
+      "Ticket: " + S.tid,
+      "Name: " + $("#name").value.trim(),
+      "Phone: " + $("#phone").value.trim(),
+      "Device: " + ($("#device").value || "not specified"),
+      "Pack: " + p.name + " (" + price(p) + " TND)",
+      "Membership: " + (pl ? pl.name + ", " + (S.bill === "year" ? "yearly" : "monthly") : "none"),
+      "Handling: " + $("#how").value];
+    if (S.risk) {
+      const sel = SIGNS.filter(s => S.checked.has(s.id)).map(s => "- " + s.t);
+      L.push("Device check: virus risk " + S.risk.v + ", breach risk " + S.risk.b, ...sel);
+    }
+    if ($("#issue").value.trim()) L.push("", "Issue: " + $("#issue").value.trim());
+    return L.join("\n");
+  }
+  $("#bookform").addEventListener("submit", e => {
+    e.preventEvent();
+    const m = $("#msg"), n = $("#name"), ph = $("#phone");
+    if (!n.value.trim()) { m.textContent = "Add your name so we know who to reply to."; n.focus(); return; }
+    if (ph.value.replace(/\D/g, "").length < 8) { ph.focus(); m.textContent = "Enter a phone number with at least 8 digits."; return; }
+    if ($("#remember").checked) store({name:n.value.trim(), phone:ph.value.trim(), device:$("#device").value, pack:S.pack, plan:S.plan, how:$("#how").value});
+    else wipe();
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message()), "_blank", "noopener");
+    m.textContent = "WhatsApp opened with your ticket. Press send there to confirm.";
+  });
+  ["name", "device"].forEach(id => $("#" + id).addEventListener("input", ticket));
+  $("#device").addEventListener("change", ticket);
+  $("#forget").onclick = () => { wipe(); $("#remember").checked = false; $("#hello").textContent = ""; $("#msg").textContent = "Saved details removed from this browser."; };
+
+  /* init */
+  fillSelects(); buildSigns();
+  const saved = load();
+  if (saved) {
+    $("#name").value = saved.name || ""; $("#phone").value = saved.phone || ""; $("#device").value = saved.device || "";
+    if (saved.how) $("#how").value = saved.how;
+    S.pack = saved.pack || ""; S.plan = saved.plan || ""; $("#remember").checked = true;
+    if (saved.name) $("#hello").textContent = "Welcome back, " + saved.name.split(" ")[0] + ". Your details are filled in below.";
+  }
+  score(); sync();
+})();
+</script>
+</body>
+</html>
